@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kardex · Inventario</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><i>///</i> Kardex</strong><span>Almacén local</span></header>
+<main>
+  <section class="intro"><div><small>CONTROL DE EXISTENCIAS</small><h1>Inventario</h1></div>
+    <button id="add">＋ Nuevo producto</button></section>
+  <div class="summary">
+    <article>Productos<b id="count">0</b></article>
+    <article>Unidades<b id="total">0</b></article>
+    <article>Por reponer<b id="low">0</b></article>
+  </div>
+  <section class="bar"><input id="query" type="search" placeholder="Buscar producto o código" aria-label="Buscar">
+    <label><input type="checkbox" id="pending"> Solo por reponer</label></section>
+  <div class="sheet"><table><thead><tr><th>Código</th><th>Producto</th><th>Stock</th><th>Mínimo</th><th>Estado</th><th></th></tr></thead><tbody></tbody></table>
+    <p id="empty">Crea un producto para registrar la primera entrada.</p></div>
+  <p id="status" role="status"></p>
+</main>
+<dialog id="newItem">
+  <form><h2>Nuevo producto</h2>
+    <label>Código<input name="sku" pattern="[A-Z0-9\-]{1,32}" required placeholder="CAF-01"></label>
+    <label>Producto<input name="name" required maxlength="100"></label>
+    <label>Stock mínimo<input name="minimum" type="number" required min="0" value="5"></label>
+    <button>Guardar producto</button>
+  </form>
+  <button class="close">Cancelar</button><p role="alert"></p>
+</dialog>
+<dialog id="movement">
+  <form><h2></h2>
+    <label>Operación<select name="sign"><option value="1">Entrada</option><option value="-1">Salida</option></select></label>
+    <label>Unidades<input name="units" type="number" required min="1" max="2147483647" value="1"></label>
+    <button>Registrar movimiento</button>
+  </form>
+  <button class="close">Cerrar</button><p role="alert"></p>
+  <h3>Últimos movimientos</h3><ol></ol>
+</dialog>
+<script src="app.js"></script>
+</html>
