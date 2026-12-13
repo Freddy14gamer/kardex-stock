@@ -35,3 +35,7 @@ Quedan **2 unidades**. Repite la última venta con la misma referencia y el sald
 - Se incluyen el controlador de PostgreSQL y las variables de configuración estándar de Spring (`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`). Las pruebas incluidas usan H2.
 
 La API devuelve los últimos 50 movimientos por producto. Es una demostración local de un almacén sin usuarios ni permisos. Antes de exponerla en red se requiere autenticación y control de acceso.
+
+## Integración continua
+
+El archivo [docs/tests.yml](docs/tests.yml) contiene un flujo opcional para GitHub Actions. Para activarlo, muévelo a `.github/workflows/tests.yml`.
