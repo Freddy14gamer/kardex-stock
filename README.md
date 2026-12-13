@@ -32,7 +32,7 @@ Quedan **2 unidades**. Repite la última venta con la misma referencia y el sald
 - [Inventory](src/main/java/dev/freddy/kardex/Inventory.java) bloquea la fila del producto dentro de una transacción. Actualiza saldo e historial juntos.
 - El [esquema](src/main/resources/schema.sql) exige cantidades distintas de cero, saldo no negativo y una referencia única en todo el almacén. El cliente debe conservarla al reintentar.
 - La [prueba de concurrencia](src/test/java/dev/freddy/kardex/InventoryTest.java) sincroniza dos compradores con una barrera y verifica que solo uno logra vender.
-- Se incluyen el controlador de PostgreSQL y las variables de configuración estándar de Spring (`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`). Las pruebas incluidas usan H2.
+- Se incluyen el controlador de PostgreSQL y las variables de configuración estándar de Spring (`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`). Las pruebas incluidas usan H2. También se comprobó en PostgreSQL 18.7 el registro de un producto, una entrada, el rechazo de una salida sin saldo y la consulta del historial.
 
 La API devuelve los últimos 50 movimientos por producto. Es una demostración local de un almacén sin usuarios ni permisos. Antes de exponerla en red se requiere autenticación y control de acceso.
 
